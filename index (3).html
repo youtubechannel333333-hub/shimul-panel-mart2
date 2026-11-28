@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shimul Panel Mart</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--g:linear-gradient(135deg,#ff2d95,#7b2ff7,#00d4ff);--bg:#0b0820;--c:rgba(255,255,255,.07);--b:rgba(255,255,255,.14)}
+body{font-family:'Segoe UI',system-ui,'Noto Sans Bengali',sans-serif;background:var(--bg);color:#fff;min-height:100vh;padding-bottom:90px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(110px);z-index:-1;opacity:.45;animation:fl 12s infinite alternate}
+body:before{background:#ff2d95;top:-120px;left:-120px}body:after{background:#00d4ff;bottom:-120px;right:-120px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(60px,80px) scale(1.2)}}
+header{position:sticky;top:0;z-index:20;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:rgba(11,8,32,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--b)}
+.logo{font-size:21px;font-weight:900;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bal{background:var(--g);padding:7px 14px;border-radius:30px;font-weight:700;font-size:14px;box-shadow:0 0 18px #7b2ff788}
+main{max-width:980px;margin:auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:20px;padding:18px;margin-bottom:16px;backdrop-filter:blur(10px)}
+.hero{text-align:center;padding:34px 16px;background:linear-gradient(135deg,#ff2d9533,#7b2ff733,#00d4ff33);border-radius:24px;border:1px solid var(--b);margin-bottom:16px}
+.hero h1{font-size:30px;font-weight:900;background:linear-gradient(90deg,#ffd200,#ff2d95,#00d4ff,#ffd200);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:300%}}
+.hero p{opacity:.8;margin-top:8px}
+h2{font-size:18px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.p{background:var(--c);border:1px solid var(--b);border-radius:20px;overflow:hidden;transition:.25s}
+.p:hover{transform:translateY(-6px);box-shadow:0 12px 34px #7b2ff755}
+.p img,.ph{width:100%;height:140px;object-fit:cover;display:block;background:var(--g);}
+.ph{display:flex;align-items:center;justify-content:center;font-size:44px}
+.pb{padding:12px}.pb b{display:block;margin-bottom:4px}.pb small{opacity:.7;display:block;min-height:32px}
+.pr{font-size:20px;font-weight:900;color:#ffd200;margin:6px 0}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--g);margin-bottom:6px}
+button,.btn{border:0;border-radius:14px;padding:11px 16px;font-weight:700;color:#fff;background:var(--g);cursor:pointer;font-size:14px;transition:.2s;font-family:inherit}
+button:active{transform:scale(.95)}button.w{width:100%}button.r{background:linear-gradient(135deg,#ff3b3b,#ff2d95)}button.gr{background:linear-gradient(135deg,#00c853,#00d4ff)}button.s{padding:6px 11px;font-size:12px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--b);background:rgba(255,255,255,.08);color:#fff;font-size:14px;margin:5px 0 10px;font-family:inherit;outline:0}
+input:focus,select:focus,textarea:focus{border-color:#00d4ff}
+select option{background:#1a1440}
+label{font-size:12px;opacity:.8}
+nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(94%,520px);display:flex;justify-content:space-around;background:rgba(20,14,50,.88);backdrop-filter:blur(16px);border:1px solid var(--b);border-radius:26px;padding:8px;z-index:30;box-shadow:0 10px 40px #000a}
+nav a{flex:1;text-align:center;padding:8px 2px;border-radius:18px;font-size:11px;cursor:pointer;opacity:.65;transition:.2s}
+nav a i{display:block;font-size:20px;font-style:normal}
+nav a.on{background:var(--g);opacity:1;font-weight:700}
+.modal{position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;animation:fi .3s}
+@keyframes fi{from{opacity:0}}
+.mb{background:#150f38;border:1px solid var(--b);border-radius:26px;padding:26px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 60px #7b2ff777}
+.mb .ic{font-size:54px}
+.notice{border-left:4px solid #ffd200;background:#ffd20018;padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:14px}
+.notice small{opacity:.6;display:block;margin-top:3px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b)}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pm div{padding:12px;border-radius:14px;border:2px solid var(--b);text-align:center;cursor:pointer;font-weight:700;font-size:14px}
+.pm div.on{border-color:#00d4ff;background:#00d4ff22}
+.st{font-size:11px;padding:3px 9px;border-radius:20px}.st.p0{background:#ffb30033;color:#ffd200}.st.p1{background:#00c85333;color:#5dffa0}.st.p2{background:#ff3b3b33;color:#ff8a8a}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--g);padding:11px 20px;border-radius:30px;z-index:99;font-weight:700;box-shadow:0 8px 30px #000a;font-size:14px}
+.thumb{width:100%;height:120px;border-radius:14px;border:2px dashed var(--b);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;margin:5px 0 10px;background:rgba(255,255,255,.05)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.code{background:#0008;padding:8px 10px;border-radius:10px;font-family:monospace;word-break:break-all;font-size:13px;margin-top:6px}
+
+body{background:radial-gradient(circle at 15% 10%,#3a0f6b 0,transparent 45%),radial-gradient(circle at 90% 30%,#0b4a7a 0,transparent 45%),radial-gradient(circle at 40% 100%,#6b0f43 0,transparent 50%),#0b0820;background-attachment:fixed}
+.hero{position:relative;overflow:hidden;padding:44px 16px;background:linear-gradient(135deg,#ff2d9544,#7b2ff744,#00d4ff44,#ffd20033);box-shadow:0 0 50px #7b2ff744}
+.hero:before{content:"🔥 🎮 ⚡ 💎 🏆 🔥 🎮 ⚡";position:absolute;inset:0;font-size:26px;opacity:.12;letter-spacing:22px;line-height:70px;word-break:break-all;animation:mv 20s linear infinite}
+@keyframes mv{to{transform:translateY(-70px)}}
+.hero h1{font-size:36px;position:relative;text-shadow:0 0 30px #ff2d9566}
+.hero p,.hero .bd{position:relative}
+.bd{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.bd span{padding:6px 14px;border-radius:30px;font-size:12px;font-weight:700;background:#ffffff18;border:1px solid var(--b)}
+.bd span:nth-child(1){box-shadow:0 0 14px #ff2d9588}.bd span:nth-child(2){box-shadow:0 0 14px #00d4ff88}.bd span:nth-child(3){box-shadow:0 0 14px #ffd20088}.bd span:nth-child(4){box-shadow:0 0 14px #00ff9d88}
+.p{position:relative;border:2px solid transparent;background:linear-gradient(#150f38,#150f38) padding-box,linear-gradient(135deg,#ff2d95,#ffd200,#00d4ff,#7b2ff7) border-box;background-size:100%,300% 300%;animation:bd 6s linear infinite}
+@keyframes bd{to{background-position:0 0,300% 0}}
+.p img,.ph{height:170px}
+.p .pb{text-align:center}
+.pr{font-size:22px;background:linear-gradient(90deg,#ffd200,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p button{background:linear-gradient(135deg,#ff2d95,#ff8a00);box-shadow:0 6px 18px #ff2d9566}
+button,.btn{position:relative;overflow:hidden}
+button:hover{filter:brightness(1.15);box-shadow:0 6px 22px #7b2ff788}
+.card{border-top:2px solid #7b2ff7}
+.card:nth-of-type(3n){border-top-color:#ff2d95}.card:nth-of-type(3n+1){border-top-color:#00d4ff}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.stats div{padding:16px;border-radius:18px;text-align:center;font-size:12px;font-weight:700}
+.stats b{display:block;font-size:24px;margin-bottom:2px}
+.stats div:nth-child(1){background:linear-gradient(135deg,#ff2d95,#7b2ff7)}.stats div:nth-child(2){background:linear-gradient(135deg,#00d4ff,#0072ff)}.stats div:nth-child(3){background:linear-gradient(135deg,#00c853,#b2ff59);color:#052}.stats div:nth-child(4){background:linear-gradient(135deg,#ff8a00,#ffd200);color:#420}
+.lock{font-size:12px;opacity:.7;margin-top:6px}
+.dl{border:1px solid var(--b);border-radius:16px;padding:12px;margin-top:10px;background:#00000033}
+.dl .k{font-size:11px;opacity:.7;margin-top:8px}
+.dl video{width:100%;border-radius:12px;margin-top:8px}
+.dl a.btn{display:inline-block;text-decoration:none;margin-top:6px;padding:8px 14px}
+.thumb{height:150px}
+
+.logo{font-size:20px;letter-spacing:.3px;filter:drop-shadow(0 0 12px #ff2d9566)}
+.hero h1{font-size:40px;letter-spacing:.5px}
+.cta{display:inline-block;margin-top:18px;padding:13px 30px;font-size:15px;border-radius:40px;background:linear-gradient(135deg,#ff2d95,#ff8a00);box-shadow:0 8px 30px #ff2d9577;animation:pu 2.4s infinite}
+@keyframes pu{50%{box-shadow:0 8px 44px #ff8a00aa;transform:scale(1.04)}}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+@media(min-width:700px){.feat{grid-template-columns:repeat(4,1fr)}}
+.feat div{padding:16px 10px;text-align:center;border-radius:20px;background:var(--c);border:1px solid var(--b);font-size:12px;opacity:.95}
+.feat i{display:block;font-style:normal;font-size:30px;margin-bottom:6px}
+.feat b{display:block;font-size:13px;margin-bottom:2px}
+.feat div:nth-child(1){box-shadow:inset 0 -3px 0 #ff2d95}.feat div:nth-child(2){box-shadow:inset 0 -3px 0 #00d4ff}.feat div:nth-child(3){box-shadow:inset 0 -3px 0 #ffd200}.feat div:nth-child(4){box-shadow:inset 0 -3px 0 #00ff9d}
+.p,.feat div,.card{animation-fillmode:both}
+.p{animation:bd 6s linear infinite,up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.foot{text-align:center;padding:26px 10px 10px;opacity:.75;font-size:12px}
+.foot .logo{font-size:18px;display:block;margin-bottom:6px}
+</style></head><body>
+<header><div class="logo">🔥 Shimul Panel Mart</div><div class="bal" id="bal"></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ====== এখানে আপনার Firebase তথ্য বসান ======
+const CONFIG={apiKey:"AIzaSyDysx72wZXgkPbFAbRgSte-gdKVrnettcM",authDomain:"shimul-panel-288e8.firebaseapp.com",projectId:"shimul-panel-288e8",appId:"1:456284680307:web:9ea9ade529c8d24f19fa06"};
+const ADMIN_EMAIL="topfollower644@gmail.com"; // Firebase Auth-এ এই ইমেইলে অ্যাডমিন একাউন্ট খুলবেন
+// ============================================
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>Number(n||0).toLocaleString('bn-BD');
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+let view='home',pm='',tmpImg='',AUTH=null,ADM=false,ME=null,P=[],C={pay:{bKash:'',Nagad:'',Rocket:'',Upay:''},tg:''},N=[],O=[],R=[],AU=[],AR=[],AO=[],SEC={},ASK={};
+const PAYS=['bKash','Nagad','Rocket','Upay'];
+if(!CONFIG.apiKey){document.getElementById('app').innerHTML='<div class="card"><h2>⚙️ সেটআপ বাকি</h2><p>index.html ফাইলের উপরে CONFIG-এ Firebase তথ্য বসান।</p></div>';throw new Error('no config')}
+firebase.initializeApp(CONFIG);const auth=firebase.auth(),db=firebase.firestore();
+const sorter=k=>(a,b)=>(b[k]||0)-(a[k]||0);
+let subs=[];
+db.collection('products').onSnapshot(q=>{P=q.docs.map(d=>({id:d.id,...d.data()})).sort(sorter('at'));render()},e=>toast('ডাটা লোড হয়নি'));
+db.collection('notices').onSnapshot(q=>{N=q.docs.map(d=>({id:d.id,...d.data()})).sort(sorter('at'));render()});
+let tgShown=false;
+db.collection('config').doc('main').onSnapshot(d=>{const x=d.data()||{};C={pay:{...C.pay,...(x.pay||{})},tg:x.tg||''};render();tgPopup()});
+auth.onAuthStateChanged(u=>{subs.forEach(f=>f());subs=[];AUTH=u;ADM=!!u&&u.email===ADMIN_EMAIL;ME=null;O=[];R=[];SEC={};ASK={};
+ if(u&&!ADM){subs.push(db.collection('users').doc(u.uid).onSnapshot(d=>{ME=d.exists?d.data():null;render()}),
+  db.collection('orders').where('uid','==',u.uid).onSnapshot(q=>{O=q.docs.map(d=>({id:d.id,...d.data()})).sort(sorter('at'));render()}),
+  db.collection('reqs').where('uid','==',u.uid).onSnapshot(q=>{R=q.docs.map(d=>({id:d.id,...d.data()})).sort(sorter('at'));render()}))}
+ if(ADM){subs.push(db.collection('users').onSnapshot(q=>{AU=q.docs.map(d=>({id:d.id,...d.data()}));render()}),
+  db.collection('reqs').onSnapshot(q=>{AR=q.docs.map(d=>({id:d.id,...d.data()})).sort(sorter('at'));render()}),
+  db.collection('orders').onSnapshot(q=>{AO=q.docs.map(d=>({id:d.id,...d.data()}));render()}))}
+ render()});
+function go(v){view=v;render();scrollTo(0,0)}
+function navr(){const t=[['home','🏠','হোম'],['wallet','👛','ওয়ালেট'],['profile','👤','প্রোফাইল'],['admin','🛡️','অ্যাডমিন']];
+$('#nav').innerHTML=t.map(x=>`<a class="${view==x[0]?'on':''}" onclick="go('${x[0]}')"><i>${x[1]}</i>${x[2]}</a>`).join('')}
+let busy=false;
+function render(){if(busy)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.id!=='')return;navr();$('#bal').textContent=ME?'৳ '+bn(ME.bal):(ADM?'অ্যাডমিন':'অতিথি');$('#app').innerHTML=({home,wallet,profile,admin})[view]()}
+let amode='login';
+const EMsg=e=>({'auth/email-already-in-use':'এই ইমেইল দিয়ে আগেই একাউন্ট আছে','auth/weak-password':'পাসওয়ার্ড ৬+ অক্ষর দিন','auth/invalid-email':'ইমেইল ঠিক নয়','auth/invalid-credential':'ভুল তথ্য/পাসওয়ার্ড','auth/wrong-password':'ভুল পাসওয়ার্ড','auth/user-not-found':'একাউন্ট পাওয়া যায়নি','auth/popup-closed-by-user':'Google লগইন বাতিল হয়েছে','auth/unauthorized-domain':'এই ডোমেইন Firebase-এ Authorized নয়'}[e.code]||'সমস্যা হয়েছে, আবার চেষ্টা করুন');
+function authBox(){const L=amode=='login';return `<div class="card"><h2>🔐 ${L?'লগইন':'একাউন্ট খুলুন'}</h2><div class="pm"><div class="${L?'on':''}" onclick="amode='login';render()">লগইন</div><div class="${L?'':'on'}" onclick="amode='reg';render()">রেজিস্ট্রেশন</div></div>${L?`<label>ফোন নাম্বার অথবা ইমেইল</label><input id="al" placeholder="01XXXXXXXXX অথবা email@gmail.com">`:`<label>নাম</label><input id="an" placeholder="আপনার নাম"><label>ফোন নাম্বার</label><input id="aph" type="tel" placeholder="01XXXXXXXXX"><label>ইমেইল</label><input id="aem" type="email" placeholder="email@gmail.com">`}<label>পাসওয়ার্ড${L?'':' (৬+ অক্ষর)'}</label><input id="ap" type="password" placeholder="পাসওয়ার্ড"><button class="w" onclick="${L?'login()':'signup()'}">${L?'লগইন':'একাউন্ট খুলুন'}</button><div style="text-align:center;opacity:.6;margin:12px 0">অথবা</div><button class="w" style="background:#fff;color:#222" onclick="gLogin()">🇬 Google দিয়ে ${L?'লগইন':'রেজিস্ট্রেশন'}</button></div>`}
+async function signup(){const n=V('an'),ph=V('aph'),em=V('aem').toLowerCase(),p=$('#ap').value;if(!/^01\d{9}$/.test(ph))return toast('সঠিক ১১ ডিজিটের ফোন নাম্বার দিন');if(!/^\S+@\S+\.\S+$/.test(em))return toast('সঠিক ইমেইল দিন');if(p.length<6)return toast('পাসওয়ার্ড ৬+ অক্ষর দিন');if(em===ADMIN_EMAIL)return toast('এই ইমেইল ব্যবহার করা যাবে না');
+ try{if((await db.collection('phones').doc(ph).get()).exists)return toast('এই ফোন নাম্বারে আগেই একাউন্ট আছে');
+ const c=await auth.createUserWithEmailAndPassword(em,p);const b=db.batch();b.set(db.collection('users').doc(c.user.uid),{name:n||ph,phone:ph,email:em,bal:0,at:Date.now()});b.set(db.collection('phones').doc(ph),{email:em,uid:c.user.uid});await b.commit();toast('একাউন্ট খোলা হয়েছে ✅')}catch(e){toast(EMsg(e))}}
+async function login(){const id=V('al').toLowerCase(),p=$('#ap').value;if(!id||!p)return toast('সব তথ্য দিন');try{let em=id;if(!id.includes('@')){const d=await db.collection('phones').doc(id).get();if(!d.exists)return toast('এই নাম্বারে একাউন্ট নেই');em=d.data().email}await auth.signInWithEmailAndPassword(em,p);toast('স্বাগতম 🎉')}catch(e){toast(EMsg(e))}}
+async function gLogin(){try{const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());const r=db.collection('users').doc(c.user.uid);if(!(await r.get()).exists)await r.set({name:c.user.displayName||c.user.email,phone:'',email:c.user.email,bal:0,at:Date.now()});toast('স্বাগতম 🎉')}catch(e){toast(EMsg(e))}}
+function logout(){auth.signOut();toast('লগআউট হয়েছে')}
+function noticeBox(){return (!ADM&&N.length)?`<div class="card"><h2>📢 নোটিশ</h2>${N.slice(0,view=='home'?5:20).map(n=>`<div class="notice">${esc(n.t)}<small>${new Date(n.at).toLocaleString('bn-BD')}</small></div>`).join('')}</div>`:''}
+function home(){
+return `<div class="hero"><h1>Shimul Panel Mart</h1><p>প্রিমিয়াম ফ্রি ফায়ার প্যানেল • দ্রুত ডেলিভারি • নিরাপদ পেমেন্ট</p><a class="btn cta" href="#prods" onclick="document.getElementById('prods').scrollIntoView({behavior:'smooth'});return false">🛒 প্রোডাক্ট দেখুন</a></div><div class="feat"><div><i>⚡</i><b>ইনস্ট্যান্ট ডেলিভারি</b>কেনার সাথে সাথে আনলক</div><div><i>🔒</i><b>নিরাপদ পেমেন্ট</b>বিকাশ • নগদ • রকেট • উপায়</div><div><i>💎</i><b>প্রিমিয়াম কোয়ালিটি</b>বাছাই করা প্যানেল</div><div><i>🎧</i><b>সাপোর্ট</b>টেলিগ্রামে সরাসরি সহায়তা</div></div>${noticeBox()}<h2 id="prods">🛒 সব প্রোডাক্ট</h2><div class="grid">${P.map(p=>{const own=O.some(o=>o.pid==p.id);return `<div class="p">${p.img?`<img src="${p.img}">`:'<div class="ph">🎮</div>'}<div class="pb"><b>${esc(p.name)}</b><div class="pr">৳ ${bn(p.price)}</div>${own?`<button class="w gr" onclick="go('profile')">✅ কেনা হয়েছে — দেখুন</button>`:`<button class="w" onclick="buy('${p.id}')">🛒 কিনুন</button><div class="lock">🔒 কেনার পর সব তথ্য আনলক হবে</div>`}</div></div>`}).join('')||'<div class="card">এখনো কোনো প্রোডাক্ট নেই</div>'}</div><div class="foot"><span class="logo">🔥 Shimul Panel Mart</span>${C.tg?`<a class="btn s" style="text-decoration:none;display:inline-block;margin-bottom:10px" href="${esc(C.tg)}" target="_blank">✈️ টেলিগ্রাম চ্যানেল</a><br>`:''}© ${new Date().getFullYear()} Shimul Panel Mart • সর্বস্বত্ব সংরক্ষিত</div>`}
+async function buy(id){if(ADM)return toast('অ্যাডমিন মোডে কেনা যায় না');if(!ME)return go('profile'),toast('আগে লগইন করুন');const p=P.find(x=>x.id==id);if(!p)return;if(ME.bal<p.price)return toast('ব্যালেন্স কম! ওয়ালেটে টাকা যোগ করুন'),go('wallet');if(!confirm(p.name+' — ৳'+p.price+' কিনবেন?'))return;
+ try{const b=db.batch();b.update(db.collection('users').doc(AUTH.uid),{bal:ME.bal-p.price,last:id});b.set(db.collection('orders').doc(AUTH.uid+'_'+id),{uid:AUTH.uid,user:ME.name,pid:id,name:p.name,price:p.price,at:Date.now()});await b.commit();toast('কেনা সফল ✅');go('profile')}catch(e){toast('কেনা যায়নি, আবার চেষ্টা করুন')}}
+function wallet(){if(ADM)return '<div class="card">অ্যাডমিন মোডে ওয়ালেট নেই</div>';if(!ME)return authBox();
+return `<div class="card"><h2>👛 ওয়ালেট — ৳ ${bn(ME.bal)}</h2><label>পেমেন্ট মাধ্যম</label><div class="pm">${PAYS.map(k=>`<div class="${pm==k?'on':''}" onclick="pm='${k}';render()">${k}</div>`).join('')}</div>${pm?`<div class="notice">${pm} নাম্বার: <b>${esc(C.pay[pm])||'এখনো সেট হয়নি'}</b><small>এই নাম্বারে Send Money করে নিচে তথ্য দিন</small></div>`:''}<label>টাকার পরিমাণ</label><input id="am" type="number" placeholder="যেমন 200"><label>Transaction ID</label><input id="tx" placeholder="TrxID"><button class="w" onclick="addReq()">রিকোয়েস্ট পাঠান</button></div><div class="card"><h2>📜 আমার রিকোয়েস্ট</h2>${R.map(r=>`<div class="row"><span>৳${bn(r.am)} • ${r.m} • ${esc(r.tx)}</span><span class="st p${r.s}">${['পেন্ডিং','অ্যাপ্রুভড','রিজেক্ট'][r.s]}</span></div>`).join('')||'কিছু নেই'}</div>`}
+async function addReq(){const am=+$('#am').value,tx=$('#tx').value.trim();if(!pm)return toast('মাধ্যম বাছুন');if(!am||am<1||!tx)return toast('সব তথ্য দিন');try{await db.collection('reqs').add({uid:AUTH.uid,user:ME.name,m:pm,am,tx,s:0,at:Date.now()});toast('রিকোয়েস্ট গেছে ✅');$('#am').value='';$('#tx').value=''}catch(e){toast('পাঠানো যায়নি')}}
+function loadSec(pid){if(ASK[pid])return;ASK[pid]=1;db.collection('secrets').doc(pid).get().then(d=>{SEC[pid]=d.data()||{};render()}).catch(()=>{SEC[pid]={}})}
+function profile(){if(ADM)return '<div class="card" style="text-align:center"><h2>🛡️ আপনি অ্যাডমিন মোডে আছেন</h2><button class="r s" onclick="logout()">লগআউট</button></div>';if(!ME)return authBox();
+O.forEach(o=>loadSec(o.pid));
+const f=(k,v)=>v?`<div class="k">${k}</div><div class="code" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.textContent);toast('কপি হয়েছে ✅')">${esc(v)}</div>`:'';const url=u=>/^https?:\/\//i.test(u)?esc(u):'#';
+return `<div class="card" style="text-align:center"><div style="font-size:54px">👤</div><h2>${esc(ME.name)}</h2><div style="opacity:.7;font-size:13px;margin-bottom:6px">${esc(ME.phone||"")} ${esc(ME.email||"")}</div><div class="pr">৳ ${bn(ME.bal)}</div><button class="r s" onclick="logout()">লগআউট</button></div>${noticeBox()}<div class="card"><h2>📦 আমার কেনা প্রোডাক্ট</h2>${O.map(x=>{const s=SEC[x.pid];return `<div class="dl"><b>🔓 ${esc(x.name)}</b> — ৳${bn(x.price)}${!s?'<div class="k">লোড হচ্ছে...</div>':`${f('🔑 লাইসেন্স / কী',s.lic)}${f('🔐 পাসওয়ার্ড',s.pass)}${s.file?`<div class="k">📁 ফাইল</div><a class="btn" target="_blank" href="${url(s.file)}">ডাউনলোড করুন</a>`:''}${s.video?(/\.(mp4|webm)(\?|$)/i.test(s.video)?`<div class="k">🎬 ভিডিও</div><video controls src="${url(s.video)}"></video>`:`<div class="k">🎬 ভিডিও</div><a class="btn" target="_blank" href="${url(s.video)}">ভিডিও দেখুন</a>`):''}${f('📝 নোট',s.note)}`}</div>`}).join('')||'এখনো কিছু কেনেননি'}</div>`}
+function admin(){
+if(!ADM)return `<div class="card"><h2>🛡️ অ্যাডমিন লগইন</h2><label>অ্যাডমিন পাসওয়ার্ড</label><input id="ad" type="password" placeholder="পাসওয়ার্ড"><button class="w" onclick="admLogin()">প্রবেশ করুন</button></div>`;
+return `<div class="stats"><div><b>${bn(AU.length)}</b>ইউজার</div><div><b>${bn(P.length)}</b>প্রোডাক্ট</div><div><b>${bn(AO.length)}</b>সেল</div><div><b>৳${bn(AO.reduce((a,o)=>a+o.price,0))}</b>মোট আয়</div></div>
+<div class="card"><h2>➕ নতুন প্রোডাক্ট আপলোড</h2><div class="notice">সবাই শুধু লোগো, নাম ও দাম দেখবে। নিচের গোপন তথ্য কেনার পর ক্রেতা দেখবে।</div><label>থাম্বনেইল (ট্যাপ করলে গ্যালারি খুলবে)</label><div class="thumb" id="th" onclick="pick()">${tmpImg?`<img src="${tmpImg}">`:'📷 ছবি বাছুন'}</div><input id="pn" placeholder="প্রোডাক্টের নাম (সবাই দেখবে)"><input id="pp" type="number" placeholder="দাম ৳ (সবাই দেখবে)"><label>🔒 কেনার পর যা দেখাবে</label><input id="pl" placeholder="🔑 লাইসেন্স / কী"><input id="pw" placeholder="🔐 পাসওয়ার্ড"><input id="pf" placeholder="📁 ফাইল ডাউনলোড লিংক (https://...)"><input id="pv" placeholder="🎬 ভিডিও লিংক (https://...)"><textarea id="pk" rows="2" placeholder="📝 অতিরিক্ত নোট (ঐচ্ছিক)"></textarea><button class="w" onclick="addP()">আপলোড করুন</button></div>
+<div class="card"><h2>🏷️ প্রোডাক্ট ম্যানেজ</h2>${P.map(p=>`<div class="row"><span>${esc(p.name)}</span><span><input id="pr_${p.id}" style="width:90px;margin:0" type="number" value="${p.price}"> <button class="s" onclick="setPrice('${p.id}')">সেভ</button> <button class="r s" onclick="delP('${p.id}')">ডিলিট</button></span></div>`).join('')||'নেই'}</div>
+<div class="card"><h2>💳 পেমেন্ট নাম্বার</h2>${PAYS.map(k=>`<label>${k}</label><input id="pay_${k}" value="${esc(C.pay[k])}" placeholder="${k} নাম্বার">`).join('')}<button class="w" onclick="savePay()">সেভ</button></div>
+<div class="card"><h2>✈️ টেলিগ্রাম চ্যানেল লিংক</h2><input id="tg" value="${esc(C.tg)}" placeholder="https://t.me/yourchannel"><button class="w" onclick="saveTg()">সেভ</button></div>
+<div class="card"><h2>📢 ব্রডকাস্ট (সবাই দেখবে, শুধু আপনি নয়)</h2><textarea id="bc" rows="3" placeholder="মেসেজ লিখুন..."></textarea><button class="w" onclick="bcast()">ব্রডকাস্ট করুন</button>${N.map(n=>`<div class="row"><span>${esc(n.t)}</span><button class="r s" onclick="delN('${n.id}')">✕</button></div>`).join('')}</div>
+<div class="card"><h2>💰 ওয়ালেট রিকোয়েস্ট</h2>${AR.map(r=>`<div class="row"><span>${esc(r.user)} • ৳${bn(r.am)} • ${r.m} • ${esc(r.tx)}</span>${r.s==0?`<span><button class="gr s" onclick="dec('${r.id}',1)">অ্যাপ্রুভ</button> <button class="r s" onclick="dec('${r.id}',2)">রিজেক্ট</button></span>`:`<span class="st p${r.s}">${['','অ্যাপ্রুভড','রিজেক্ট'][r.s]}</span>`}</div>`).join('')||'নেই'}</div>
+<div class="card"><h2>👥 ইউজার (${AU.length})</h2>${AU.map(u=>`<div class="row"><span>${esc(u.name)} ${esc(u.phone||"")} — ৳${bn(u.bal)}</span><button class="s" onclick="addBal('${u.id}')">ব্যালেন্স দিন</button></div>`).join('')||'নেই'}</div>
+<div class="card"><button class="r w" onclick="logout()">অ্যাডমিন লগআউট</button></div>`}
+async function admLogin(){try{await auth.signInWithEmailAndPassword(ADMIN_EMAIL,$('#ad').value);toast('স্বাগতম অ্যাডমিন 🛡️')}catch(e){toast('ভুল পাসওয়ার্ড ❌')}}
+function pick(){$('#file').click()}
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmpImg=c.toDataURL('image/jpeg',.75);$('#th').innerHTML=`<img src="${tmpImg}">`};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+const V=id=>$('#'+id).value.trim();
+async function addP(){const n=V('pn'),p=+V('pp');if(!n||!p)return toast('নাম ও দাম দিন');try{const ref=db.collection('products').doc(),b=db.batch();b.set(ref,{name:n,price:p,img:tmpImg,at:Date.now()});b.set(db.collection('secrets').doc(ref.id),{lic:V('pl'),pass:V('pw'),file:V('pf'),video:V('pv'),note:V('pk')});await b.commit();tmpImg='';['pn','pp','pl','pw','pf','pv','pk'].forEach(i=>$('#'+i).value='');document.activeElement.blur();toast('আপলোড হয়েছে — এখন সবাই দেখবে ✅');render()}catch(e){toast('আপলোড হয়নি: '+e.code)}}
+async function setPrice(id){try{await db.collection('products').doc(id).update({price:+V('pr_'+id)});toast('দাম আপডেট ✅')}catch(e){toast('হয়নি')}}
+async function delP(id){if(!confirm('ডিলিট করবেন?'))return;const b=db.batch();b.delete(db.collection('products').doc(id));b.delete(db.collection('secrets').doc(id));await b.commit()}
+async function savePay(){const pay={};PAYS.forEach(k=>pay[k]=V('pay_'+k));await db.collection('config').doc('main').set({pay},{merge:true});toast('সেভ হয়েছে ✅')}
+async function saveTg(){await db.collection('config').doc('main').set({tg:V('tg')},{merge:true});toast('সেভ হয়েছে ✅')}
+async function bcast(){const t=V('bc');if(!t)return;await db.collection('notices').add({t,at:Date.now()});$('#bc').value='';document.activeElement.blur();toast('ব্রডকাস্ট হয়েছে 📢');render()}
+function delN(id){db.collection('notices').doc(id).delete()}
+async function dec(id,s){const r=AR.find(x=>x.id==id);const b=db.batch();b.update(db.collection('reqs').doc(id),{s});if(s==1)b.update(db.collection('users').doc(r.uid),{bal:firebase.firestore.FieldValue.increment(r.am)});await b.commit();toast('হয়েছে ✅')}
+async function addBal(id){const a=+prompt('কত টাকা যোগ করবেন?');if(a){await db.collection('users').doc(id).update({bal:firebase.firestore.FieldValue.increment(a)});toast('যোগ হয়েছে ✅')}}
+function tgPopup(){if(tgShown||!C.tg||sessionStorage.getItem('tgs'))return;tgShown=true;sessionStorage.setItem('tgs','1');const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mb"><div class="ic">✈️</div><h2>আমাদের টেলিগ্রাম চ্যানেলে জয়েন করুন</h2><p style="opacity:.75;margin-bottom:16px">নতুন আপডেট ও অফার সবার আগে পেতে জয়েন করুন</p><a class="btn" style="display:block;text-decoration:none;margin-bottom:10px" href="${esc(C.tg)}" target="_blank">জয়েন করুন</a><button class="r w" onclick="this.closest('.modal').remove()">পরে</button></div>`;document.body.appendChild(m)}
+render();
+</script></body></html>
